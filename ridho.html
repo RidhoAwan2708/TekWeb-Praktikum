@@ -1,0 +1,209 @@
+import React from "react";
+import { Mail, Phone, Menu } from "lucide-react";
+import { motion } from "framer-motion";
+
+// LandingPage.jsx
+// Single-file React component (export default) using Tailwind CSS classes.
+// Requirements:
+// - Tailwind CSS should be set up in the project.
+// - lucide-react and framer-motion are optional but helpful for icons/animation.
+
+export default function LandingPage() {
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const data = new FormData(e.target);
+    const payload = Object.fromEntries(data.entries());
+    // For now we just log — replace with API call when ready
+    console.log("Contact form payload:", payload);
+    alert("Terima kasih! Pesan Anda sudah dikirim (console.log untuk detail).\nCek konsol browser.");
+    e.target.reset();
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50 text-slate-800">
+      {/* NAVBAR */}
+      <header className="bg-white shadow-sm sticky top-0 z-30">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-500 to-teal-400 flex items-center justify-center text-white font-bold">S</div>
+              <div>
+                <h1 className="font-semibold">SapaHati</h1>
+                <p className="text-xs text-slate-500">Dakwah Digital — Simpel & Bermakna</p>
+              </div>
+            </div>
+
+            <nav className="hidden md:flex gap-6 items-center text-sm">
+              <a href="#features" className="hover:text-indigo-600">Fitur</a>
+              <a href="#about" className="hover:text-indigo-600">Tentang</a>
+              <a href="#contact" className="hover:text-indigo-600">Kontak</a>
+              <button className="ml-2 px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm shadow-sm">Masuk</button>
+            </nav>
+
+            <div className="md:hidden">
+              <button aria-label="menu" className="p-2 rounded-md hover:bg-gray-100">
+                <Menu size={20} />
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* HERO */}
+      <main>
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div>
+              <motion.h2
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+                className="text-4xl sm:text-5xl font-extrabold leading-tight"
+              >
+                Sistem Informasi untuk Dakwah Digital
+              </motion.h2>
+              <p className="mt-4 text-slate-600">SapaHati membantu organisasi dakwah mengelola jamaah, konten kajian, distribusi materi, dan interaksi digital secara efisien.</p>
+
+              <div className="mt-6 flex gap-3">
+                <a href="#contact" className="inline-block px-5 py-3 rounded-lg bg-indigo-600 text-white font-medium shadow">Hubungi Kami</a>
+                <a href="#features" className="inline-block px-5 py-3 rounded-lg border border-slate-200 text-sm">Lihat Fitur</a>
+              </div>
+
+              <div className="mt-8 grid grid-cols-2 gap-3 text-sm text-slate-600">
+                <div className="p-3 bg-white rounded-lg shadow-sm">
+                  <strong>CRM</strong>
+                  <div className="text-xs">Notifikasi, profil jamaah, segmentasi</div>
+                </div>
+                <div className="p-3 bg-white rounded-lg shadow-sm">
+                  <strong>SCM</strong>
+                  <div className="text-xs">Manajemen logistik dan distribusi</div>
+                </div>
+                <div className="p-3 bg-white rounded-lg shadow-sm">
+                  <strong>KM</strong>
+                  <div className="text-xs">Perpustakaan Kajian & berbagi materi</div>
+                </div>
+                <div className="p-3 bg-white rounded-lg shadow-sm">
+                  <strong>Analytics</strong>
+                  <div className="text-xs">Dashboard & laporan</div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div className="rounded-2xl bg-gradient-to-br from-white to-slate-100 p-8 shadow-lg">
+                <h3 className="font-semibold mb-4">Demo singkat - Buat Pengumuman</h3>
+                <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); alert('Demo: pengumuman terkirim (tidak benar-benar dikirim).') }}>
+                  <div>
+                    <label className="text-sm block mb-1">Judul</label>
+                    <input className="w-full rounded-md border px-3 py-2" placeholder="Judul pengumuman" />
+                  </div>
+                  <div>
+                    <label className="text-sm block mb-1">Isi</label>
+                    <textarea className="w-full rounded-md border px-3 py-2" rows={4} placeholder="Tulis isi pengumuman..."></textarea>
+                  </div>
+                  <div className="flex justify-end">
+                    <button type="submit" className="px-4 py-2 rounded-lg bg-indigo-600 text-white">Kirim (Demo)</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* FEATURES */}
+        <section id="features" className="bg-white py-16">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 className="text-2xl font-semibold">Fitur Utama</h3>
+            <p className="mt-2 text-slate-600">Solusi lengkap untuk organisasi dakwah — modul-modul yang bisa diaktifkan sesuai kebutuhan.</p>
+
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+              <FeatureCard title="Manajemen Jamaah" desc="Profil, segmentasi, notifikasi jadwal kajian, dan histori donasi." />
+              <FeatureCard title="Pustaka Digital" desc="Video, e-book, artikel, dan integrasi live-streaming." />
+              <FeatureCard title="Manajemen Logistik" desc="Lacak inventaris, donasi, dan distribusi ke cabang." />
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="p-6 rounded-lg border">
+                <h4 className="font-semibold">Integrasi Mudah</h4>
+                <p className="text-slate-600 mt-2">REST API, webhooks, dan integrasi WhatsApp/Email untuk memperluas jangkauan.</p>
+              </div>
+              <div className="p-6 rounded-lg border">
+                <h4 className="font-semibold">Keamanan & Privasi</h4>
+                <p className="text-slate-600 mt-2">Kontrol akses berbasis peran, enkripsi data, dan backup berkala.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ABOUT */}
+        <section id="about" className="py-16">
+          <div className="max-w-4xl mx-auto px-4 text-center">
+            <h3 className="text-2xl font-semibold">Tentang SapaHati</h3>
+            <p className="mt-3 text-slate-600">SapaHati dibangun untuk mempermudah organisasi dakwah dalam menyebarkan pesan yang relevan, mengelola sumber daya, dan membangun komunitas yang aktif.</p>
+          </div>
+        </section>
+
+        {/* CONTACT */}
+        <section id="contact" className="bg-indigo-50 py-16">
+          <div className="max-w-5xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+            <div>
+              <h3 className="text-2xl font-semibold">Kontak</h3>
+              <p className="mt-2 text-slate-700">Punya pertanyaan atau ingin demo? Isi form di samping atau hubungi kami langsung.</p>
+
+              <div className="mt-6 space-y-3 text-slate-700">
+                <div className="flex items-center gap-3">
+                  <Mail />
+                  <div>
+                    <div className="text-sm font-medium">Email</div>
+                    <div className="text-xs">halo@sapahati.id</div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Phone />
+                  <div>
+                    <div className="text-sm font-medium">Telepon</div>
+                    <div className="text-xs">+62 812-3456-7890</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <form className="bg-white p-6 rounded-lg shadow" onSubmit={handleSubmit}>
+              <div className="grid grid-cols-1 gap-4">
+                <label className="text-sm">Nama</label>
+                <input name="name" required className="w-full rounded-md border px-3 py-2" />
+
+                <label className="text-sm">Email</label>
+                <input name="email" type="email" required className="w-full rounded-md border px-3 py-2" />
+
+                <label className="text-sm">Pesan</label>
+                <textarea name="message" rows={4} required className="w-full rounded-md border px-3 py-2" />
+
+                <div className="flex justify-end">
+                  <button type="submit" className="px-4 py-2 rounded-lg bg-indigo-600 text-white">Kirim</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        {/* FOOTER */}
+        <footer className="bg-white border-t mt-8">
+          <div className="max-w-6xl mx-auto px-4 py-6 flex items-center justify-between text-sm text-slate-600">
+            <div>© {new Date().getFullYear()} SapaHati — Semua hak dilindungi</div>
+            <div>Made with ❤️</div>
+          </div>
+        </footer>
+      </main>
+    </div>
+  );
+}
+
+function FeatureCard({ title, desc }) {
+  return (
+    <div className="p-6 rounded-lg border bg-white">
+      <h4 className="font-semibold">{title}</h4>
+      <p className="text-sm mt-2 text-slate-600">{desc}</p>
+    </div>
+  );
+}
